@@ -1,0 +1,1022 @@
+/**
+ * ============================================================
+ * MAPA-CIRURGICO.CSS - Estilos do Mapa Cirúrgico
+ * ============================================================
+ * 
+ * Este arquivo contém todos os estilos específicos para a página
+ * de Mapa Cirúrgico, incluindo:
+ * - Layout do mapa com grade de horários e salas
+ * - Cards de cirurgias agendadas
+ * - Filtros e controles
+ * - Modais para cadastro/edição
+ * - Tabela de listagem
+ * - Responsividade para dispositivos móveis
+ */
+
+/* ============================================================
+   CABEÇALHO DA PÁGINA
+   ============================================================ */
+.page-header {
+    margin-bottom: 30px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-header h1 {
+    color: #333333;
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.page-header h1 i {
+    color: #BE4D69;
+}
+
+.page-header p {
+    color: #BE4D69;
+    font-size: 16px;
+}
+
+/* ============================================================
+   BOTÕES PRIMÁRIOS E SECUNDÁRIOS
+   ============================================================ */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #BE4D69 0%, #333333 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(33, 94, 97, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: #f5f5f5;
+    color: #666;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* ============================================================
+   CARD DE FILTROS
+   ============================================================ */
+.filtros-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 20px rgba(35, 61, 77, 0.1);
+    margin-bottom: 30px;
+}
+
+.filtros-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filtro-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    flex: 1;
+}
+
+.filtro-group label {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filtro-group label i {
+    color: #BE4D69;
+    font-size: 12px;
+}
+
+.filtro-group input,
+.filtro-group select {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.filtro-group input:focus,
+.filtro-group select:focus {
+    outline: none;
+    border-color: #BE4D69;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(190, 77, 105, 0.1);
+}
+
+/* ============================================================
+   MAPA CIRÚRGICO - GRADE DE HORÁRIOS
+   ============================================================ */
+.mapa-container {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(35, 61, 77, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.mapa-header {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    background: linear-gradient(135deg, #BE4D69 0%, #333333 100%);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.hora-col {
+    padding: 15px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sala-col {
+    padding: 15px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sala-col:last-child {
+    border-right: none;
+}
+
+.mapa-grid {
+    display: flex;
+    flex-direction: column;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.mapa-row {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    min-height: 80px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.mapa-row:last-child {
+    border-bottom: none;
+}
+
+.mapa-row:hover {
+    background: #f8faf9;
+}
+
+.hora-cell {
+    padding: 10px;
+    text-align: center;
+    background: #f5f5f5;
+    border-right: 1px solid #e0e0e0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sala-cell {
+    border-right: 1px solid #e0e0e0;
+    padding: 5px;
+    position: relative;
+    min-height: 80px;
+}
+
+.sala-cell:last-child {
+    border-right: none;
+}
+
+/* ============================================================
+   CARD DE CIRURGIA NO MAPA
+   ============================================================ */
+.cirurgia-card {
+    background: linear-gradient(135deg, #215E61 0%, #1a4a4d 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cirurgia-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(33, 94, 97, 0.4);
+}
+
+.cirurgia-card.urgente {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.cirurgia-card.urgente:hover {
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+}
+
+.cirurgia-card.eletiva {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+.cirurgia-card.em-andamento {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.cirurgia-card.concluida {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    opacity: 0.8;
+}
+
+.cirurgia-card.cancelada {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.cirurgia-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.cirurgia-hora {
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.cirurgia-status-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cirurgia-paciente {
+    font-weight: 600;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cirurgia-procedimento {
+    font-size: 10px;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+
+.cirurgia-cirurgiao {
+    font-size: 10px;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cirurgia-prioridade {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.cirurgia-prioridade.urgente {
+    background: #fbbf24;
+}
+
+/* ============================================================
+   LISTA/TABELA DE CIRURGIAS
+   ============================================================ */
+.list-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 20px rgba(35, 61, 77, 0.1);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.list-header h3 {
+    color: #333333;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.list-header h3 i {
+    color: #E197A4;
+}
+
+.list-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-view-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    color: #666;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-view-toggle:hover {
+    background: #e0e0e0;
+}
+
+.btn-view-toggle.active {
+    background: #215E61;
+    color: #fff;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.cirurgias-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cirurgias-table th {
+    background: #f5f5f5;
+    color: #333333;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.cirurgias-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.cirurgias-table tr:hover {
+    background: #f8faf9;
+}
+
+/* Status badges na tabela */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-badge.agendada {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-badge.confirmada {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-badge.em_andamento {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.concluida {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.status-badge.cancelada {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-badge.suspensa {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+/* Ações na tabela */
+.acoes-cell {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-icon.view {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.btn-icon.view:hover {
+    background: #1976d2;
+    color: #fff;
+}
+
+.btn-icon.edit {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.btn-icon.edit:hover {
+    background: #388e3c;
+    color: #fff;
+}
+
+.btn-icon.delete {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.btn-icon.delete:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+/* Hospital Badge */
+.hospital-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #215E61 0%, #1a4a4d 100%);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hospital-badge::before {
+    content: '\f0f8';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 10px;
+}
+
+/* Papel Badge */
+.papel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.papel-badge.cirurgiao {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.papel-badge.auxiliar {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.papel-badge.anestesista {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.papel-badge.instrumentador {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.papel-badge.circulante {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+.papel-badge.outro {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.papel-badge.nao-identificado {
+    background: #e5e7eb;
+    color: #9ca3af;
+}
+
+/* Ocultar visualização em grade (não faz sentido para múltiplos hospitais) */
+.mapa-container {
+    display: none !important;
+}
+
+/* Ajustar botões de visualização */
+.btn-view-toggle[title="Ver Calendário"] {
+    display: none;
+}
+
+/* ============================================================
+   MODAIS
+   ============================================================ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-content.modal-large {
+    max-width: 900px;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h3 {
+    color: #333333;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-header h3 i {
+    color: #E197A4;
+}
+
+.btn-close {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.modal-body {
+    padding: 25px 30px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 20px 30px;
+    border-top: 1px solid #e0e0e0;
+    background: #fafafa;
+    border-radius: 0 0 20px 20px;
+}
+
+/* Formulário no modal */
+.form-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h4 {
+    color: #BE4D69;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-section h4 i {
+    color: #E197A4;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #BE4D69;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(190, 77, 105, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+
+/* Detalhes da cirurgia no modal */
+.detalhes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.detalhe-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detalhe-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.detalhe-value {
+    font-size: 15px;
+    color: #333333;
+    font-weight: 500;
+}
+
+.detalhe-value.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: #215E61;
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(33, 94, 97, 0.4);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 99999;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast i {
+    font-size: 20px;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 1200px) {
+    .mapa-header,
+    .mapa-row {
+        grid-template-columns: 60px repeat(5, 1fr);
+    }
+
+    .hora-col,
+    .hora-cell {
+        font-size: 11px;
+    }
+
+    .sala-col {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    .mapa-container {
+        display: none; /* Esconde o mapa em tablets, mostra apenas lista */
+    }
+
+    .filtros-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtro-group {
+        min-width: 100%;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primary {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .filtros-card,
+    .list-card {
+        padding: 20px;
+    }
+
+    .cirurgias-table {
+        font-size: 12px;
+    }
+
+    .cirurgias-table th,
+    .cirurgias-table td {
+        padding: 10px;
+    }
+
+    .modal-content {
+        margin: 10px;
+        max-height: 95vh;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .detalhes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toast {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .list-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .acoes-cell {
+        flex-wrap: wrap;
+    }
+
+    .cirurgias-table th:nth-child(3),
+    .cirurgias-table td:nth-child(3),
+    .cirurgias-table th:nth-child(4),
+    .cirurgias-table td:nth-child(4) {
+        display: none;
+    }
+}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-size: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}

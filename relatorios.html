@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | SurgiNote</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="painel.css">
+    <link rel="stylesheet" href="relatorios.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="nav-brand" href="#">
+                <img src="logo-2.png" alt="SurgiNote">
+            </a>
+            <button class="nav-toggler" id="navToggler">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="notas.html" class="nav-link"><i class="fas fa-file-medical"></i> Cadastro de Notas</a></li>
+                    <li><a href="pesquisa-notas.html" class="nav-link"><i class="fas fa-search"></i> Pesquisar Notas</a></li>
+                    <li><a href="mapa-cirurgico.html" class="nav-link"><i class="fas fa-procedures"></i> Mapa Cirúrgico</a></li>
+                    <li><a href="cirurgias-dia.html" class="nav-link"><i class="fas fa-calendar-day"></i> Cirurgias do Dia</a></li>
+                    <li><a href="cadastro-hospitais.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitais</a></li>
+                    <li><a href="relatorios.html" class="nav-link active"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#" class="btn-user" title="Usuário">
+                        <img src="" alt="Foto do Usuário" class="user-photo" id="userPhoto" style="display: none;">
+                        <i class="fas fa-user-circle" id="userIcon"></i>
+                    </a>
+                    <a href="#" class="btn-logout" id="btnLogout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sair</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Cabeçalho -->
+            <div class="page-header">
+                <div class="header-content">
+                    <div>
+                        <h1><i class="fas fa-file-export"></i> Relatórios</h1>
+                        <p>Exporte e visualize seus dados cirúrgicos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros de Período -->
+            <div class="filtros-card">
+                <h3><i class="fas fa-filter"></i> Filtros de Período</h3>
+                <div class="filtros-row">
+                    <div class="filtro-group">
+                        <label for="dataInicio">Data Início</label>
+                        <input type="date" id="dataInicio">
+                    </div>
+                    <div class="filtro-group">
+                        <label for="dataFim">Data Fim</label>
+                        <input type="date" id="dataFim">
+                    </div>
+                    <div class="filtro-group">
+                        <label for="tipoRelatorio">Tipo de Relatório</label>
+                        <select id="tipoRelatorio">
+                            <option value="cirurgias">Cirurgias</option>
+                            <option value="notas">Notas Cirúrgicas</option>
+                            <option value="hospitais">Hospitais</option>
+                            <option value="completo">Completo</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="btnGerarRelatorio">
+                        <i class="fas fa-sync-alt"></i> Gerar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards de Exportação -->
+            <div class="export-grid">
+                <div class="export-card" data-format="pdf">
+                    <div class="export-icon pdf">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="export-info">
+                        <h4>Exportar PDF</h4>
+                        <p>Relatório formatado em PDF para impressão ou envio</p>
+                    </div>
+                    <button class="btn-export" onclick="window.relatoriosManager.exportarPDF()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+
+                <div class="export-card" data-format="excel">
+                    <div class="export-icon excel">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="export-info">
+                        <h4>Exportar Excel</h4>
+                        <p>Planilha Excel com todos os dados para análise</p>
+                    </div>
+                    <button class="btn-export" onclick="window.relatoriosManager.exportarExcel()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+
+                <div class="export-card" data-format="csv">
+                    <div class="export-icon csv">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <div class="export-info">
+                        <h4>Exportar CSV</h4>
+                        <p>Arquivo CSV para importação em outros sistemas</p>
+                    </div>
+                    <button class="btn-export" onclick="window.relatoriosManager.exportarCSV()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+
+                <div class="export-card" data-format="json">
+                    <div class="export-icon json">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="export-info">
+                        <h4>Exportar JSON</h4>
+                        <p>Exportação em formato JSON para integrações</p>
+                    </div>
+                    <button class="btn-export" onclick="window.relatoriosManager.exportarJSON()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visualização Rápida -->
+            <div class="visualizacao-card">
+                <div class="visualizacao-header">
+                    <h3><i class="fas fa-eye"></i> Visualização Rápida</h3>
+                    <span id="totalRegistros">0 registros encontrados</span>
+                </div>
+                <div class="visualizacao-body">
+                    <div class="table-responsive">
+                        <table class="relatorio-table" id="tabelaRelatorio">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Paciente</th>
+                                    <th>Procedimento</th>
+                                    <th>Hospital</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpoTabelaRelatorio">
+                                <tr>
+                                    <td colspan="5" class="text-center">
+                                        <div class="empty-message">
+                                            <i class="fas fa-file-alt"></i>
+                                            <p>Selecione um período e clique em "Gerar" para visualizar</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="visualizacao-footer">
+                    <button class="btn-secondary" id="btnLimpar">
+                        <i class="fas fa-eraser"></i> Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resumo Estatístico -->
+            <div class="resumo-card">
+                <h3><i class="fas fa-chart-pie"></i> Resumo do Período</h3>
+                <div class="resumo-grid">
+                    <div class="resumo-item">
+                        <span class="resumo-valor" id="resumoTotal">0</span>
+                        <span class="resumo-label">Total de Registros</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-valor" id="resumoHospitais">0</span>
+                        <span class="resumo-label">Hospitais Diferentes</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-valor" id="resumoConcluidas">0</span>
+                        <span class="resumo-label">Cirurgias Concluídas</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="resumo-valor" id="resumoPendentes">0</span>
+                        <span class="resumo-label">Pendentes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <script>
+        // Toggle menu mobile
+        const navToggler = document.getElementById('navToggler');
+        const navMenu = document.getElementById('navMenu');
+        navToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="relatorios.js"></script>
+    <script>
+        // Verifica sessão
+        window.addEventListener('DOMContentLoaded', async () => {
+            const session = await window.authManager.checkSession();
+            if (!session.hasSession) {
+                window.location.href = 'index.html';
+                return;
+            }
+        });
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const result = await window.authManager.logout();
+            if (result.success) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>Marcos Teixeira</strong>
+                <span>SurgiNote - Sistema de Gestão Cirúrgica</span>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:marcosteixeiratec@gmail.com" title="Enviar Email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="https://wa.me/5521993095611" target="_blank" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Perfil -->
+    <div id="modalPerfil" class="modal-perfil">
+        <div class="modal-perfil-content">
+            <div class="modal-perfil-header">
+                <h3><i class="fas fa-user-circle"></i> Foto de Perfil</h3>
+            </div>
+            <div class="perfil-preview" id="perfilPreview">
+                <i class="fas fa-user"></i>
+            </div>
+            <label class="upload-area" for="inputFoto">
+                <i class="fas fa-camera"></i>
+                <span>Escolher foto</span>
+                <input type="file" id="inputFoto" accept="image/*">
+            </label>
+            <div class="modal-perfil-actions">
+                <button class="btn-salvar-foto" id="btnSalvarFoto" onclick="window.userProfileManager.salvarFoto()">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+                <button class="btn-remover-foto" id="btnRemoverFoto" onclick="window.userProfileManager.removerFoto()" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover
+                </button>
+                <button class="btn-cancelar-foto" onclick="window.userProfileManager.fecharModal()">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Cirúrgico | SurgiNote</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <!-- CSS base do painel -->
+    <link rel="stylesheet" href="painel.css">
+    <!-- CSS específico do mapa cirúrgico -->
+    <link rel="stylesheet" href="mapa-cirurgico.css">
+    <!-- Fonte Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ============================================================
+         BARRA DE NAVEGAÇÃO SUPERIOR
+         ============================================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo do sistema -->
+            <a class="nav-brand" href="#">
+                <img src="logo-2.png" alt="SurgiNote">
+            </a>
+            
+            <!-- Botão de menu mobile -->
+            <button class="nav-toggler" id="navToggler">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Menu de navegação -->
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="notas.html" class="nav-link"><i class="fas fa-file-medical"></i> Cadastro de Notas</a></li>
+                    <li><a href="pesquisa-notas.html" class="nav-link"><i class="fas fa-search"></i> Pesquisar Notas</a></li>
+                    <li><a href="mapa-cirurgico.html" class="nav-link active"><i class="fas fa-procedures"></i> Mapa Cirúrgico</a></li>
+                    <li><a href="cirurgias-dia.html" class="nav-link"><i class="fas fa-calendar-day"></i> Cirurgias do Dia</a></li>
+                    <li><a href="cadastro-hospitais.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitais</a></li>
+                    <li><a href="relatorios.html" class="nav-link"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#" class="btn-user" title="Usuário">
+                        <img src="" alt="Foto do Usuário" class="user-photo" id="userPhoto" style="display: none;">
+                        <i class="fas fa-user-circle" id="userIcon"></i>
+                    </a>
+                    <a href="#" class="btn-logout" id="btnLogout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sair</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         CONTEÚDO PRINCIPAL DO MAPA CIRÚRGICO
+         ============================================================ -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Cabeçalho da página -->
+            <div class="page-header">
+                <div class="header-content">
+                    <div>
+                        <h1><i class="fas fa-procedures"></i> Mapa Cirúrgico</h1>
+                        <p>Visualize e gerencie as cirurgias agendadas</p>
+                    </div>
+                    <button class="btn-primary" id="btnNovaCirurgia">
+                        <i class="fas fa-plus"></i> Nova Cirurgia
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros e controles -->
+            <div class="filtros-card">
+                <div class="filtros-row">
+                    <div class="filtro-group">
+                        <label for="filtroData"><i class="fas fa-calendar"></i> Data</label>
+                        <input type="date" id="filtroData">
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtroHospital"><i class="fas fa-hospital"></i> Hospital</label>
+                        <select id="filtroHospital">
+                            <option value="">Todos os hospitais</option>
+                            <!-- Populado dinamicamente -->
+                        </select>
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtroStatus"><i class="fas fa-filter"></i> Status</label>
+                        <select id="filtroStatus">
+                            <option value="">Todos</option>
+                            <option value="agendada">Agendada</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluida">Concluída</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="filtro-group">
+                        <label for="filtroCirurgiao"><i class="fas fa-user-md"></i> Meu Papel</label>
+                        <select id="filtroCirurgiao">
+                            <option value="">Todas minhas cirurgias</option>
+                            <option value="cirurgiao">Como Cirurgião</option>
+                            <option value="auxiliar">Como Auxiliar</option>
+                            <option value="anestesista">Como Anestesista</option>
+                            <option value="instrumentador">Como Instrumentador</option>
+                        </select>
+                    </div>
+                    <button class="btn-secondary" id="btnLimparFiltros">
+                        <i class="fas fa-eraser"></i> Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visualização do Mapa Cirúrgico -->
+            <div class="mapa-container">
+                <!-- Cabeçalho das salas -->
+                <div class="mapa-header">
+                    <div class="hora-col">Horário</div>
+                    <div class="sala-col">Sala 1</div>
+                    <div class="sala-col">Sala 2</div>
+                    <div class="sala-col">Sala 3</div>
+                    <div class="sala-col">Sala 4</div>
+                    <div class="sala-col">Sala 5</div>
+                </div>
+
+                <!-- Grade de horários -->
+                <div class="mapa-grid" id="mapaGrid">
+                    <!-- Gerado dinamicamente via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Lista de Cirurgias Agendadas (visão alternativa) -->
+            <div class="list-card">
+                <div class="list-header">
+                    <h3><i class="fas fa-list"></i> Lista de Cirurgias Agendadas</h3>
+                    <div class="list-actions">
+                        <button class="btn-view-toggle" id="btnVerCalendario" title="Ver Calendário">
+                            <i class="fas fa-calendar-alt"></i>
+                        </button>
+                        <button class="btn-view-toggle active" id="btnVerLista" title="Ver Lista">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="cirurgias-table" id="cirurgiasTable">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Hospital</th>
+                                <th>Paciente</th>
+                                <th>Procedimento</th>
+                                <th>Meu Papel</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cirurgiasTableBody">
+                            <!-- Populado via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="listaCirurgias" class="notas-list" style="display: none;">
+                    <p class="empty-message">Nenhuma cirurgia agendada para esta data.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         MODAL: NOVA/EDITAR CIRURGIA
+         ============================================================ -->
+    <div id="modalCirurgia" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fas fa-plus-circle"></i> Nova Cirurgia</h3>
+                <button class="btn-close" id="btnFecharModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="cirurgiaForm">
+                    <input type="hidden" id="cirurgiaId" name="cirurgiaId">
+                    
+                    <div class="form-section">
+                        <h4><i class="fas fa-user-injured"></i> Dados do Paciente</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pacienteNome">Nome do Paciente *</label>
+                                <input type="text" id="pacienteNome" name="pacienteNome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prontuario">Nº Prontuário *</label>
+                                <input type="text" id="prontuario" name="prontuario" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dataNascimento">Data de Nascimento</label>
+                                <input type="date" id="dataNascimento" name="dataNascimento">
+                            </div>
+                            <div class="form-group">
+                                <label for="sexo">Sexo</label>
+                                <select id="sexo" name="sexo">
+                                    <option value="">Selecione</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="convenio">Convênio</label>
+                                <input type="text" id="convenio" name="convenio" placeholder="Ex: Unimed, Bradesco...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-procedures"></i> Dados da Cirurgia</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dataCirurgia">Data *</label>
+                                <input type="date" id="dataCirurgia" name="dataCirurgia" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="horaInicio">Hora de Início *</label>
+                                <input type="time" id="horaInicio" name="horaInicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="horaFim">Previsão de Término</label>
+                                <input type="time" id="horaFim" name="horaFim">
+                            </div>
+                            <div class="form-group">
+                                <label for="hospital">Hospital *</label>
+                                <select id="hospital" name="hospital" required>
+                                    <option value="">Selecione o hospital...</option>
+                                    <!-- Populado dinamicamente via JavaScript -->
+                                    <option value="__novo__">+ Cadastrar Novo Hospital...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sala">Sala (opcional)</label>
+                                <input type="text" id="sala" name="sala" placeholder="Ex: Sala 1, Centro Cirúrgico...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="procedimento">Procedimento *</label>
+                                <input type="text" id="procedimento" name="procedimento" placeholder="Descreva o procedimento cirúrgico..." required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cirurgiaoPrincipal">Cirurgião Principal *</label>
+                                <input type="text" id="cirurgiaoPrincipal" name="cirurgiaoPrincipal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cirurgiaoAuxiliar">Cirurgião Auxiliar</label>
+                                <input type="text" id="cirurgiaoAuxiliar" name="cirurgiaoAuxiliar">
+                            </div>
+                            <div class="form-group">
+                                <label for="anestesista">Anestesista</label>
+                                <input type="text" id="anestesista" name="anestesista">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tipoAnestesia">Tipo de Anestesia</label>
+                                <select id="tipoAnestesia" name="tipoAnestesia">
+                                    <option value="">Selecione</option>
+                                    <option value="geral">Anestesia Geral</option>
+                                    <option value="local">Anestesia Local</option>
+                                    <option value="regional">Bloqueio Regional/Epidural</option>
+                                    <option value="sedação">Sedação</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="instrumentador">Instrumentador</label>
+                                <input type="text" id="instrumentador" name="instrumentador">
+                            </div>
+                            <div class="form-group">
+                                <label for="circulante">Circulante</label>
+                                <input type="text" id="circulante" name="circulante">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="posicao">Posição do Paciente</label>
+                                <select id="posicao" name="posicao">
+                                    <option value="">Selecione</option>
+                                    <option value="decubito_dorsal">Decúbito Dorsal</option>
+                                    <option value="decubito_ventral">Decúbito Ventral</option>
+                                    <option value="decubito_lateral">Decúbito Lateral</option>
+                                    <option value="lithotomia">Litotomia</option>
+                                    <option value="fowler">Fowler</option>
+                                    <option value="trendelemburg">Trendelemburg</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="porte">Porte Cirúrgico</label>
+                                <select id="porte" name="porte">
+                                    <option value="">Selecione</option>
+                                    <option value="pequeno">Pequeno</option>
+                                    <option value="medio">Médio</option>
+                                    <option value="grande">Grande</option>
+                                    <option value="especial">Especial</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="lateralidade">Lateralidade</label>
+                                <select id="lateralidade" name="lateralidade">
+                                    <option value="">Não se aplica</option>
+                                    <option value="direito">Direito</option>
+                                    <option value="esquerdo">Esquerdo</option>
+                                    <option value="bilateral">Bilateral</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-info-circle"></i> Informações Adicionais</h4>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="observacoes">Observações / Necessidades Especiais</label>
+                                <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex: Precisa de isolamento, alergias, materiais especiais..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="materialEspecial">Material / Implante Especial</label>
+                                <textarea id="materialEspecial" name="materialEspecial" rows="2" placeholder="Liste materiais ou implantes especiais necessários..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-clipboard-check"></i> Status e Prioridade</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Status *</label>
+                                <select id="status" name="status" required>
+                                    <option value="agendada">Agendada</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="em_andamento">Em Andamento</option>
+                                    <option value="concluida">Concluída</option>
+                                    <option value="cancelada">Cancelada</option>
+                                    <option value="suspensa">Suspensa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prioridade">Prioridade</label>
+                                <select id="prioridade" name="prioridade">
+                                    <option value="normal">Normal</option>
+                                    <option value="urgente">Urgente</option>
+                                    <option value="eletiva">Eletiva</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="origem">Origem do Paciente</label>
+                                <select id="origem" name="origem">
+                                    <option value="">Selecione</option>
+                                    <option value="internacao">Internação</option>
+                                    <option value="ambulatorial">Ambulatorial</option>
+                                    <option value="pronto_socorro">Pronto Socorro</option>
+                                    <option value="transferencia">Transferência</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="btnCancelarModal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary" id="btnSalvarCirurgia">
+                            <i class="fas fa-save"></i> Salvar Cirurgia
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL: VISUALIZAR DETALHES DA CIRURGIA
+         ============================================================ -->
+    <div id="modalVisualizar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> Detalhes da Cirurgia</h3>
+                <button class="btn-close" id="btnFecharVisualizar">&times;</button>
+            </div>
+            <div class="modal-body" id="detalhesCirurgia">
+                <!-- Conteúdo populado via JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btnFecharDetalhes">
+                    <i class="fas fa-times"></i> Fechar
+                </button>
+                <button class="btn-primary" id="btnEditarDetalhes">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         TOAST NOTIFICATION
+         ============================================================ -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <!-- ============================================================
+         SCRIPTS
+         ============================================================ -->
+    <script>
+        // Toggle menu mobile
+        const navToggler = document.getElementById('navToggler');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+
+    <!-- Scripts do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="mapa-cirurgico.js"></script>
+    <script>
+        // Verifica sessão e controla acesso
+        window.addEventListener('DOMContentLoaded', async () => {
+            const session = await window.authManager.checkSession();
+            
+            if (!session.hasSession) {
+                window.location.href = 'index.html';
+                return;
+            }
+        });
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const result = await window.authManager.logout();
+            if (result.success) {
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharModalVisualizar();
+                fecharModal();
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>Marcos Teixeira</strong>
+                <span>SurgiNote - Sistema de Gestão Cirúrgica</span>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:marcosteixeiratec@gmail.com" title="Enviar Email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="https://wa.me/5521993095611" target="_blank" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Perfil -->
+    <div id="modalPerfil" class="modal-perfil">
+        <div class="modal-perfil-content">
+            <div class="modal-perfil-header">
+                <h3><i class="fas fa-user-circle"></i> Foto de Perfil</h3>
+            </div>
+            <div class="perfil-preview" id="perfilPreview">
+                <i class="fas fa-user"></i>
+            </div>
+            <label class="upload-area" for="inputFoto">
+                <i class="fas fa-camera"></i>
+                <span>Escolher foto</span>
+                <input type="file" id="inputFoto" accept="image/*">
+            </label>
+            <div class="modal-perfil-actions">
+                <button class="btn-salvar-foto" id="btnSalvarFoto" onclick="window.userProfileManager.salvarFoto()">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+                <button class="btn-remover-foto" id="btnRemoverFoto" onclick="window.userProfileManager.removerFoto()" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover
+                </button>
+                <button class="btn-cancelar-foto" onclick="window.userProfileManager.fecharModal()">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+</body>
+</html>

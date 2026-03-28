@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirurgias do Dia | SurgiNote</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="painel.css">
+    <link rel="stylesheet" href="cirurgias-dia.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="nav-brand" href="#">
+                <img src="logo-2.png" alt="SurgiNote">
+            </a>
+            <button class="nav-toggler" id="navToggler">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="dashboard.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="notas.html" class="nav-link"><i class="fas fa-file-medical"></i> Cadastro de Notas</a></li>
+                    <li><a href="pesquisa-notas.html" class="nav-link"><i class="fas fa-search"></i> Pesquisar Notas</a></li>
+                    <li><a href="mapa-cirurgico.html" class="nav-link"><i class="fas fa-procedures"></i> Mapa Cirúrgico</a></li>
+                    <li><a href="cirurgias-dia.html" class="nav-link active"><i class="fas fa-calendar-day"></i> Cirurgias do Dia</a></li>
+                    <li><a href="cadastro-hospitais.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitais</a></li>
+                    <li><a href="relatorios.html" class="nav-link"><i class="fas fa-chart-bar"></i> Relatórios</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#" class="btn-user" title="Usuário">
+                        <img src="" alt="Foto do Usuário" class="user-photo" id="userPhoto" style="display: none;">
+                        <i class="fas fa-user-circle" id="userIcon"></i>
+                    </a>
+                    <a href="#" class="btn-logout" id="btnLogout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sair</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Cabeçalho -->
+            <div class="page-header">
+                <div class="header-content">
+                    <div>
+                        <h1><i class="fas fa-calendar-day"></i> Cirurgias do Dia</h1>
+                        <p id="dataAtualDisplay">Carregando data...</p>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="totalCirurgias">0</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                        <div class="stat-card urgentes">
+                            <span class="stat-value" id="totalUrgentes">0</span>
+                            <span class="stat-label">Urgentes</span>
+                        </div>
+                        <div class="stat-card concluidas">
+                            <span class="stat-value" id="totalConcluidas">0</span>
+                            <span class="stat-label">Concluídas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros Rápidos -->
+            <div class="filtros-rapidos">
+                <button class="filtro-btn active" data-filtro="todas">
+                    <i class="fas fa-list"></i> Todas
+                </button>
+                <button class="filtro-btn" data-filtro="urgente">
+                    <i class="fas fa-exclamation-circle"></i> Urgentes
+                </button>
+                <button class="filtro-btn" data-filtro="agendada">
+                    <i class="fas fa-clock"></i> Agendadas
+                </button>
+                <button class="filtro-btn" data-filtro="em_andamento">
+                    <i class="fas fa-play-circle"></i> Em Andamento
+                </button>
+                <button class="filtro-btn" data-filtro="concluida">
+                    <i class="fas fa-check-circle"></i> Concluídas
+                </button>
+                <button class="filtro-btn" data-filtro="sala1">
+                    <i class="fas fa-door-open"></i> Sala 1
+                </button>
+                <button class="filtro-btn" data-filtro="sala2">
+                    <i class="fas fa-door-open"></i> Sala 2
+                </button>
+            </div>
+
+            <!-- Lista de Cirurgias -->
+            <div class="cirurgias-container">
+                <div id="listaCirurgiasDia" class="cirurgias-lista">
+                    <!-- Populado via JavaScript -->
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Carregando cirurgias do dia...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Flutuante Nova Cirurgia -->
+            <button class="fab-btn" id="btnNovaCirurgia" title="Nova Cirurgia">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal: Nova/Editar Cirurgia -->
+    <div id="modalCirurgia" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fas fa-plus-circle"></i> Nova Cirurgia</h3>
+                <button class="btn-close" onclick="fecharModalCirurgia()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="cirurgiaForm">
+                    <input type="hidden" id="cirurgiaId" name="cirurgiaId">
+                    
+                    <div class="form-section">
+                        <h4><i class="fas fa-user-injured"></i> Dados do Paciente</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pacienteNome">Nome do Paciente *</label>
+                                <input type="text" id="pacienteNome" name="pacienteNome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prontuario">Nº Prontuário *</label>
+                                <input type="text" id="prontuario" name="prontuario" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-procedures"></i> Dados da Cirurgia</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="horaInicio">Hora de Início *</label>
+                                <input type="time" id="horaInicio" name="horaInicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sala">Sala *</label>
+                                <select id="sala" name="sala" required>
+                                    <option value="">Selecione</option>
+                                    <option value="1">Sala 1</option>
+                                    <option value="2">Sala 2</option>
+                                    <option value="3">Sala 3</option>
+                                    <option value="4">Sala 4</option>
+                                    <option value="5">Sala 5</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prioridade">Prioridade</label>
+                                <select id="prioridade" name="prioridade">
+                                    <option value="normal">Normal</option>
+                                    <option value="urgente">Urgente</option>
+                                    <option value="eletiva">Eletiva</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="procedimento">Procedimento *</label>
+                                <input type="text" id="procedimento" name="procedimento" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-user-md"></i> Equipe Cirúrgica</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cirurgiaoPrincipal">Cirurgião Principal *</label>
+                                <input type="text" id="cirurgiaoPrincipal" name="cirurgiaoPrincipal" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cirurgiaoAuxiliar">Cirurgião Auxiliar</label>
+                                <input type="text" id="cirurgiaoAuxiliar" name="cirurgiaoAuxiliar">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="anestesista">Anestesista</label>
+                                <input type="text" id="anestesista" name="anestesista">
+                            </div>
+                            <div class="form-group">
+                                <label for="tipoAnestesia">Tipo de Anestesia</label>
+                                <select id="tipoAnestesia" name="tipoAnestesia">
+                                    <option value="">Selecione</option>
+                                    <option value="geral">Geral</option>
+                                    <option value="local">Local</option>
+                                    <option value="regional">Regional</option>
+                                    <option value="sedação">Sedação</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-clipboard-check"></i> Status</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Status da Cirurgia *</label>
+                                <select id="status" name="status" required>
+                                    <option value="agendada">Agendada</option>
+                                    <option value="confirmada">Confirmada</option>
+                                    <option value="em_andamento">Em Andamento</option>
+                                    <option value="concluida">Concluída</option>
+                                    <option value="cancelada">Cancelada</option>
+                                    <option value="suspensa">Suspensa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="convenio">Convênio</label>
+                                <input type="text" id="convenio" name="convenio" placeholder="Ex: Unimed, Bradesco...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="observacoes">Observações</label>
+                                <textarea id="observacoes" name="observacoes" rows="2" placeholder="Observações importantes sobre a cirurgia..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="fecharModalCirurgia()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary" id="btnSalvarCirurgia">
+                            <i class="fas fa-save"></i> Salvar Cirurgia
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    <script>
+        // Toggle menu mobile
+        const navToggler = document.getElementById('navToggler');
+        const navMenu = document.getElementById('navMenu');
+        navToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="cirurgias-dia.js"></script>
+    <script>
+        // Verifica sessão
+        window.addEventListener('DOMContentLoaded', async () => {
+            const session = await window.authManager.checkSession();
+            if (!session.hasSession) {
+                window.location.href = 'index.html';
+                return;
+            }
+        });
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const result = await window.authManager.logout();
+            if (result.success) {
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharModalCirurgia();
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <strong>Marcos Teixeira</strong>
+                <span>SurgiNote - Sistema de Gestão Cirúrgica</span>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:marcosteixeiratec@gmail.com" title="Enviar Email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="https://wa.me/5521993095611" target="_blank" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Perfil -->
+    <div id="modalPerfil" class="modal-perfil">
+        <div class="modal-perfil-content">
+            <div class="modal-perfil-header">
+                <h3><i class="fas fa-user-circle"></i> Foto de Perfil</h3>
+            </div>
+            <div class="perfil-preview" id="perfilPreview">
+                <i class="fas fa-user"></i>
+            </div>
+            <label class="upload-area" for="inputFoto">
+                <i class="fas fa-camera"></i>
+                <span>Escolher foto</span>
+                <input type="file" id="inputFoto" accept="image/*">
+            </label>
+            <div class="modal-perfil-actions">
+                <button class="btn-salvar-foto" id="btnSalvarFoto" onclick="window.userProfileManager.salvarFoto()">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+                <button class="btn-remover-foto" id="btnRemoverFoto" onclick="window.userProfileManager.removerFoto()" style="display: none;">
+                    <i class="fas fa-trash"></i> Remover
+                </button>
+                <button class="btn-cancelar-foto" onclick="window.userProfileManager.fecharModal()">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+</body>
+</html>
